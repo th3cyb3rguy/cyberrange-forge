@@ -1,9 +1,9 @@
 title: Suspicious Invoice-Themed Phishing Email
-id: 9b73d9c2-6e9d-4e51-a0f4-owlsec-demo
+id: 9b73d9c2-6e9d-4e51-a0f4-7c1e5b3a9d24
 status: experimental
 description: Detects suspicious invoice-themed phishing email language in simulated training data.
 author: {{ lab_name }}
-date: 2026/06/16
+date: 2026-12-28
 logsource:
   product: email
 detection:
@@ -16,11 +16,11 @@ detection:
     body|contains:
       - "review the attached invoice"
       - "failure to respond"
-      - "login"
-  condition: selection_subject or selection_body
+      - "-example.test/login"
+  condition: selection_subject and selection_body
 falsepositives:
   - Legitimate invoice notifications
 level: medium
 tags:
-  - attack.initial_access
+  - attack.initial-access
   - attack.t1566

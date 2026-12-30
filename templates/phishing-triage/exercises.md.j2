@@ -2,17 +2,16 @@
 
 ## Exercise 1: Email Triage
 
-Review the suspicious email sample below.
+Open MailHog at http://localhost:8025 and review the mail in the inbox.
 
-```text
-Subject: Urgent Invoice Payment Required
+1. Who sent the message, and does the domain look right?
+2. What pressure tactics does it use?
+3. Where does the link point?
 
-Hello,
+## Exercise 2: IOC Extraction
 
-Please review the attached invoice immediately:
-http://invoice-update-example.test/login
+List the sender address, sender domain, subject, and URL.
 
-Failure to respond may result in account suspension.
+## Exercise 3: Detection
 
-Regards,
-Billing Department
+Review `sigma-rule.yml`. What would it match, what would it miss, and what false positives could it raise?

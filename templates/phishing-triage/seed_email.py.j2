@@ -5,35 +5,35 @@ from email.message import EmailMessage
 MAILHOG_HOST = "mailhog"
 MAILHOG_PORT = 1025
 
-msg = EmailMessage()
-msg["From"] = "billing-alerts@secure-invoice-example.test"
-msg["To"] = "employee@example.local"
-msg["Subject"] = "Urgent Invoice Payment Required"
 
-msg.set_content("""
-Hello,
 
-Please review the attached invoice immediately:
+def build(sender, subject, body):
+    message = EmailMessage()
+    message["From"] = sender
+    message["To"] = "employee@example.local"
+    message["Subject"] = subject
+    message.set_content(body)
+    return message
 
-http://invoice-update-example.test/login
 
-Failure to respond may result in account suspension.
-
-Regards,
-Billing Department
-
-Training note:
-This is a simulated phishing email for defensive education only.
-""")
+messages = [
+    build("billing-alerts@secure-invoice-example.test", "Urgent Invoice Payment Required",
+          "Hello,\n\nPlease review the attached invoice immediately:\n\n"
+          "http://invoice-update-example.test/login\n\n"
+          "Failure to respond may result in account suspension.\n\n"
+          "Regards,\nBilling Department\n\n"
+          "Training note: simulated phishing email for defensive education only.\n"),
+]
 
 for attempt in range(10):
     try:
         with smtplib.SMTP(MAILHOG_HOST, MAILHOG_PORT) as smtp:
-            smtp.send_message(msg)
-        print("Seed phishing email sent to MailHog.")
+            for message in messages:
+                smtp.send_message(message)
+        print("Seed email(s) sent to MailHog.")
         break
     except Exception as error:
         print(f"MailHog not ready yet: {error}")
         time.sleep(3)
 else:
-    raise SystemExit("Failed to seed email after 10 attempts.")
+    raise SystemExit("Failed to seed email(s) after 10 attempts.")

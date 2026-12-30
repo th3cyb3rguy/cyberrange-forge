@@ -10,45 +10,51 @@ ARTIFACT_DIR.mkdir(exist_ok=True)
 
 now = datetime.utcnow()
 
+
 users = ["alice", "bob", "charlie"]
 normal_ips = ["192.168.56.20", "192.168.56.21"]
 suspicious_ip = "203.0.113.88"
 
-auth_lines = []
+events = []
+
+
+def add(when, text):
+    events.append((when, f"{when:%b %d %H:%M:%S} ubuntu {text}"))
+
+
+def port():
+    return random.randint(40000, 60000)
+
 
 for i in range(50):
-    timestamp = now - timedelta(minutes=random.randint(1, 300))
-    user = random.choice(users)
-    ip = random.choice(normal_ips)
+    when = now - timedelta(minutes=random.randint(1, 300))
+    add(when, f"sshd[12{i:02d}]: Accepted password for {random.choice(users)} "
+              f"from {random.choice(normal_ips)} port {port()} ssh2")
 
-    auth_lines.append(
-        f"{timestamp:%b %d %H:%M:%S} ubuntu sshd[12{i:02d}]: "
-        f"Accepted password for {user} from {ip} port {random.randint(40000, 60000)} ssh2"
-    )
-
-for i in range(25):
-    timestamp = now - timedelta(minutes=random.randint(1, 300))
+# Brute-force burst: every failure lands inside a 10 minute window
+attempts = 14
+burst_start = now - timedelta(minutes=40)
+for i in range(attempts):
+    when = burst_start + timedelta(seconds=i * 35)
     user = random.choice(["root", "admin", "test", "oracle"])
+    add(when, f"sshd[22{i:02d}]: Failed password for invalid user {user} "
+              f"from {suspicious_ip} port {port()} ssh2")
 
-    auth_lines.append(
-        f"{timestamp:%b %d %H:%M:%S} ubuntu sshd[22{i:02d}]: "
-        f"Failed password for invalid user {user} from {suspicious_ip} "
-        f"port {random.randint(40000, 60000)} ssh2"
-    )
+# Noise: real users mistyping a password
+for i in range(8):
+    when = now - timedelta(minutes=45 + i * 30)
+    add(when, f"sshd[33{i:02d}]: Failed password for {random.choice(users)} "
+              f"from {random.choice(normal_ips)} port {port()} ssh2")
+# The attacker gets in
+add(burst_start + timedelta(minutes=12),
+    f"sshd[4400]: Accepted password for alice from {suspicious_ip} port {port()} ssh2")
 
-auth_lines.append(
-    f"{now:%b %d %H:%M:%S} ubuntu CRON[3100]: "
-    "(root) CMD (/tmp/.update.sh)"
-)
+add(now - timedelta(minutes=5), "CRON[3100]: (root) CMD (/tmp/.update.sh)")
+add(now - timedelta(minutes=20), "sudo: alice : TTY=pts/0 ; PWD=/home/alice ; "
+                                 "USER=root ; COMMAND=/bin/cat /etc/shadow")
 
-auth_lines.append(
-    f"{now:%b %d %H:%M:%S} ubuntu sudo: alice : "
-    "TTY=pts/0 ; PWD=/home/alice ; USER=root ; COMMAND=/bin/cat /etc/shadow"
-)
-
-random.shuffle(auth_lines)
-
-(LOG_DIR / "auth.log").write_text("\n".join(auth_lines), encoding="utf-8")
+events.sort(key=lambda event: event[0])
+(LOG_DIR / "auth.log").write_text("\n".join(line for _, line in events) + "\n", encoding="utf-8")
 
 (ARTIFACT_DIR / "suspicious_cron.txt").write_text(
     "*/5 * * * * root /tmp/.update.sh\n",

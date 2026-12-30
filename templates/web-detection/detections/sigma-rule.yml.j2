@@ -1,9 +1,9 @@
 title: Suspicious Web Request Patterns
-id: 61f9c4fd-1ad0-4ac0-9c3c-owlsec-web
+id: 61f9c4fd-1ad0-4ac0-9c3c-4d7e2a91b5f8
 status: experimental
 description: Detects suspicious web request patterns in simulated nginx access logs.
 author: {{ lab_name }}
-date: 2026/06/20
+date: 2026-12-28
 logsource:
   category: webserver
 detection:
@@ -16,14 +16,14 @@ detection:
       - "/phpmyadmin"
       - "/.env"
       - "/backup.zip"
-  suspicious_user_agent:
-    user_agent|contains:
-      - "curl"
-  condition: suspicious_uri or suspicious_user_agent
+      - "%27%20OR%20"
+      - "..%2f"
+      - "%3Cscript"
+  condition: suspicious_uri
 falsepositives:
   - Authorized vulnerability scanning
   - Internal security testing
 level: medium
 tags:
-  - attack.initial_access
+  - attack.initial-access
   - attack.t1190

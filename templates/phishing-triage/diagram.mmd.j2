@@ -1,0 +1,5 @@
+flowchart LR
+    A[Email Seeder] -->|sends 1 phishing email| B[MailHog Mail Server]
+    C[Analyst - You] -->|browser: localhost:8025| B
+    C --> D[Analyst Workstation]
+    C --> E[Sigma Detection Rule]
