@@ -10,7 +10,7 @@ Instead of downloading large virtual machines or intentionally vulnerable system
 
 Every generated lab includes realistic artifacts, investigation exercises, documentation, Sigma detection examples, and Docker Compose files.
 
-![Version](https://img.shields.io/badge/Version-1.0.1-blue?style=for-the-badge)
+![Version](https://img.shields.io/badge/Version-1.0.2-blue?style=for-the-badge)
 ![Python](https://img.shields.io/badge/Python-3.10+-blue?style=for-the-badge&logo=python)
 ![Docker](https://img.shields.io/badge/Docker-powered-blue?style=for-the-badge&logo=docker)
 ![License](https://img.shields.io/badge/License-MIT-green?style=for-the-badge)
@@ -199,15 +199,7 @@ No vulnerable software is installed intentionally.
 
 # AI Transparency
 
-AI was used as an engineering assistant for:
-
-* brainstorming ideas
-* improving documentation
-* reviewing code
-* suggesting project architecture
-* refining templates
-
-All concept, implementation, testing, and validation were completed manually.
+AI assistants were used to brainstorm, write, and review code, templates, and documentation in this project.
 
 # License
 

@@ -23,7 +23,7 @@ from rich.table import Table
 # Application Setup
 # Creates the CLI app and console output handler
 # ============================================================
-APP_VERSION = "1.0.1"
+APP_VERSION = "1.0.2"
 
 app = typer.Typer(
     help=f"""
@@ -386,22 +386,12 @@ def validate():
 def create(
     lab: str = typer.Argument(..., help="Lab template name"),
     name: str = typer.Option("owlsec-demo", "--name", "-n", help="Generated lab name"),
-    difficulty: str = typer.Option(
-        "beginner",
-        "--difficulty",
-        "-d",
-        help="beginner or intermediate",
-    ),
     overwrite: bool = typer.Option(False, "--overwrite", help="Overwrite existing output"),
 ):
     """Generate a local cybersecurity lab."""
     if lab not in LABS:
         console.print(f"[red]Unknown lab:[/red] {lab}")
         console.print("Run: python cyberrange_forge.py list-labs")
-        raise typer.Exit(1)
-
-    if difficulty not in {"beginner", "intermediate"}:
-        console.print("[red]Difficulty must be beginner or intermediate.[/red]")
         raise typer.Exit(1)
 
     template_dir = TEMPLATES_DIR / lab
@@ -433,7 +423,6 @@ def create(
     context = {
         "lab_id": lab,
         "lab_name": safe_name,
-        "difficulty": difficulty,
         "title": LABS[lab]["title"],
         "description": LABS[lab]["description"],
         "services": LABS[lab]["services"],
