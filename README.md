@@ -199,7 +199,7 @@ No vulnerable software is installed intentionally.
 
 # AI Transparency
 
-AI assistants were used to brainstorm, write, and review code, templates, and documentation in this project.
+AI assistants were used to write & review code and helped in the documentation for this project.
 
 # License
 
