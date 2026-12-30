@@ -210,4 +210,4 @@ MIT License
 ## Support the Work
 Everything here is free. If it's helped you, consider supporting the work. Thank you.
 
-[![Support on Patreon](https://img.shields.io/badge/Support-Patreon-orange)](https://patreon.com/th3cyb3rguy)
+[![Buy Me A Coffee](https://img.shields.io/badge/Support-BuyMeACoffee-yellow)](https://buymeacoffee.com/th3cyb3rguy)
